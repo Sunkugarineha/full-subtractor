@@ -1,0 +1,13 @@
+module full_subtractor (
+    input  wire A,
+    input  wire B,
+    input  wire Bin,
+    output wire Difference,
+    output wire Borrow
+);
+
+assign Difference = A ^ B ^ Bin;
+
+assign Borrow = (~A & B) | (~A & Bin) | (B & Bin);
+
+endmodule
